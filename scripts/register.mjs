@@ -1,4 +1,4 @@
-// npm run register -- "My Game"
+// pnpm register "My Game"
 // Registers the game on TGB and saves the keys:
 //   .env.local          VITE_TGB_KEY = public key (goes to the browser, that's fine)
 //   .tgb/secret.json    secret key (stays on your machine; .tgb/ is in .gitignore)
@@ -17,7 +17,7 @@ const registered = await api("/v1/games", {
   body: {
     name,
     features: { rooms: "server" },
-    // The dev server. Add your production site later: npm run origins -- https://my-game.vercel.app
+    // The dev server. Add your production site later: pnpm origins https://my-game.vercel.app
     allowed_origins: ["http://localhost:5173", "http://127.0.0.1:5173"],
   },
 });
@@ -30,4 +30,4 @@ console.log(`Registered "${registered.game.name}" (${registered.game.id}) on ${t
 console.log(`Public key → ${ENV_FILE}`);
 console.log(`Secret key → ${SECRET_FILE} (keep it private, never put it in client code)`);
 console.log(`Limits: ${JSON.stringify(registered.game.limits)}`);
-console.log(`Next: npm run dev`);
+console.log(`Next: pnpm dev`);

@@ -22,7 +22,7 @@ export function tgbUrl() {
 /** The secret key: only on your machine, never in the browser or in git. */
 export function readSecret() {
   if (!existsSync(SECRET_FILE)) {
-    throw new Error(`No ${SECRET_FILE}. Run "npm run register" first.`);
+    throw new Error(`No ${SECRET_FILE}. Run "pnpm register" first.`);
   }
   return JSON.parse(readFileSync(SECRET_FILE, "utf8"));
 }

@@ -18,7 +18,7 @@ let host: HostGame | null = null;
 
 async function start(): Promise<void> {
   if (!KEY || KEY.startsWith("tgb_pk_...")) {
-    return showMessage("No TGB key yet. Run <code>npm run register</code>, then restart <code>npm run dev</code>.");
+    return showMessage("No TGB key yet. Run <code>pnpm register</code>, then restart <code>pnpm dev</code>.");
   }
   try {
     tgb = await TGB.connect({ key: KEY, url: URL_ });

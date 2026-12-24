@@ -11,13 +11,15 @@ Read this file before changing the game. Use the `tgb` MCP server (`tgb_docs`, `
 | `src/game.ts` | Game rules (host side) and the state type. Start here |
 | `src/main.ts` | UI and wiring: connect, lobby, render from state |
 | `src/style.css` | Styles |
-| `src/tgb/` | TGB SDK copy (`npm run sdk:update` refreshes it). Do not edit |
+| `src/tgb/` | TGB SDK copy (`pnpm sdk:update` refreshes it). Do not edit |
 | `scripts/` | `register` (get keys), `origins` (allow sites), `update-sdk` |
 | `tools/tgb-mcp/` | MCP server for agents |
-| `.env.local` | `VITE_TGB_KEY` (public key), `VITE_TGB_URL`. Created by `npm run register` |
+| `.env.local` | `VITE_TGB_KEY` (public key), `VITE_TGB_URL`. Created by `pnpm register` |
 | `.tgb/secret.json` | Secret key. Never import it in `src/`, never commit it |
 
-Commands: `npm run dev` (Vite dev server on http://localhost:5173), `npm run build`, `npm run check` (types).
+Package manager: **pnpm** (`pnpm install`, `pnpm <script>`, `pnpm dlx` instead of npx).
+
+Commands: `pnpm dev` (Vite dev server on http://localhost:5173), `pnpm build`, `pnpm check` (types).
 
 ## The model: how a TGB game works
 
@@ -60,8 +62,8 @@ Real-time games (10–30 updates per second) are fine: send small patches or mes
 
 ## Publishing on Vercel
 
-1. `npx vercel` (first time: log in, accept defaults; Vercel detects Vite).
-2. In the Vercel project settings add environment variables `VITE_TGB_KEY` (and `VITE_TGB_URL` if not default), then `npx vercel --prod`.
-3. Allow the site: `npm run origins -- https://<project>.vercel.app` (or the `tgb_set_allowed_origins` MCP tool).
+1. `pnpm dlx vercel` (first time: log in, accept defaults; Vercel detects Vite).
+2. In the Vercel project settings add environment variables `VITE_TGB_KEY` (and `VITE_TGB_URL` if not default), then `pnpm dlx vercel --prod`.
+3. Allow the site: `pnpm origins https://<project>.vercel.app` (or the `tgb_set_allowed_origins` MCP tool).
 
 Docs: https://tgb.kovalev.app/docs.html?doc=sdk · API: https://tgb.kovalev.app/docs.html?doc=api

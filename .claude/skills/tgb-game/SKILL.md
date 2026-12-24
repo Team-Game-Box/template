@@ -10,7 +10,7 @@ Follow these steps in order. Details and rules: `AGENTS.md`.
 ## 1. Understand the platform and limits
 
 - Read `AGENTS.md` (or `tgb_docs` with topic `patterns`).
-- Call `tgb_game_info` to get this game's limits. If it says there is no key, tell the user to run `npm run register -- "Game name"` and restart `npm run dev`.
+- Call `tgb_game_info` to get this game's limits. If it says there is no key, tell the user to run `pnpm register "Game name"` and restart `pnpm dev`.
 
 ## 2. Design the state before the code
 
@@ -37,10 +37,10 @@ In a host-only class like `HostGame`:
 
 ## 5. Check it
 
-- `npm run check` (types) and `npm run build`.
+- `pnpm check` (types) and `pnpm build`.
 - Play it in 2–3 browser windows: join by code and by link, reload mid-game, close the host's window and wait for the host timeout, play a second game.
 - Debug live rooms with `tgb_inspect_room`.
 
 ## 6. Publish (when asked)
 
-Vercel: `npx vercel`, set `VITE_TGB_KEY` in the project's environment variables, `npx vercel --prod`, then allow the site with `npm run origins -- https://<site>` or `tgb_set_allowed_origins`.
+Vercel: `pnpm dlx vercel`, set `VITE_TGB_KEY` in the project's environment variables, `pnpm dlx vercel --prod`, then allow the site with `pnpm origins https://<site>` or `tgb_set_allowed_origins`.

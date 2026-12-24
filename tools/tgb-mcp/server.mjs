@@ -57,7 +57,7 @@ async function api(path, { method = "GET", key, body } = {}) {
 function requireKey(kind) {
   const s = settings();
   const key = kind === "secret" ? s.secretKey : s.publicKey;
-  if (!key) throw new Error(`No ${kind} key in this project. Run "npm run register" first.`);
+  if (!key) throw new Error(`No ${kind} key in this project. Run "pnpm register" first.`);
   return key;
 }
 

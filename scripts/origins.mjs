@@ -1,6 +1,6 @@
-// npm run origins                                   show allowed sites
-// npm run origins -- https://my-game.vercel.app     allow a site (keeps the existing ones)
-// npm run origins -- --remove https://old.site      remove a site
+// pnpm origins                                   show allowed sites
+// pnpm origins https://my-game.vercel.app     allow a site (keeps the existing ones)
+// pnpm origins --remove https://old.site      remove a site
 // The public key works only from these sites (and from non-browser clients).
 import { api, readSecret } from "./lib.mjs";
 

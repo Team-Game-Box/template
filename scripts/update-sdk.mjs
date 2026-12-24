@@ -1,4 +1,4 @@
-// npm run sdk:update — download the latest TGB SDK into src/tgb/.
+// pnpm sdk:update — download the latest TGB SDK into src/tgb/.
 import { writeFileSync } from "node:fs";
 import { tgbUrl } from "./lib.mjs";
 
