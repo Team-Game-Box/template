@@ -33,6 +33,7 @@ Commands: `npm run dev` (Vite dev server on http://localhost:5173), `npm run bui
 - **Timers come from the state.** Store deadlines as timestamps (`goAt`, `deadline`) and re-create timers from the state in a `resume()` method, which the new host calls.
 - **The host keeps a local copy of the state.** `room.state` changes only when the server confirms an update, so two actions arriving at once would both read the old value. Change the local copy immediately and send the patch (see `update()` in `game.ts`). On reconnect send the full state once (`resync()`).
 - **Render from state only.** UI = function of `room.state`, `room.players`, `room.me`, `room.isHost`. Re-render on `state`, `players`, `host`, `connection` events.
+- **`null` deletes a field.** In a patch `{ deadline: null }` removes `deadline` on every other player. Always read the state merged with defaults (see `readState()` in `game.ts`), never assume a null field exists.
 - **Growing lists are objects with keys**, not arrays: `{ moves: { "12": move } }`. A patch to an object sends one entry; a changed array is sent whole.
 - **No secrets from players.** TGB is for friends and teams, there is no anti-cheat. Players' browsers can read the state; hide things in the UI, not from the network.
 - **Never use the secret key in `src/`.** Only `VITE_TGB_KEY` (public) goes to the browser.
