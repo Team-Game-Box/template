@@ -5,7 +5,7 @@ export declare class TgbError extends Error {
     constructor(code: string, message: string, status?: number);
 }
 export interface RequestOptions {
-    method?: "GET" | "POST" | "PATCH";
+    method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
     body?: unknown;
     playerToken?: string;
 }

@@ -13,20 +13,30 @@
 // переподключение после сворачивания вкладки и смену хоста.
 import { Http, TgbError } from "./http.js";
 import { Room } from "./room.js";
+import { GameStorage } from "./storage.js";
+import { Leaderboards } from "./leaderboards.js";
 export { TgbError } from "./http.js";
 export { Room } from "./room.js";
+export { GameStorage, Collection } from "./storage.js";
+export { Leaderboards, Leaderboard } from "./leaderboards.js";
 export { applyMergePatch, createMergePatch } from "./merge-patch.js";
 export const DEFAULT_URL = "https://tgb.kovalev.app";
 export class TGB {
     game;
-    http;
+    /** Хранилище данных игры (коллекции из `features.storage`). */
     storage;
+    /** Таблицы рекордов (из `features.leaderboards`). */
+    leaderboards;
+    http;
+    local;
     me;
-    constructor(http, game, storage) {
+    constructor(http, game, local) {
         this.http = http;
         this.game = game;
-        this.storage = storage;
-        this.me = readJson(storage, this.storageKey("player"));
+        this.local = local;
+        this.storage = new GameStorage(http);
+        this.leaderboards = new Leaderboards(http, () => this.requirePlayer().token);
+        this.me = readJson(local, this.storageKey("player"));
     }
     /** Подключиться к TGB: проверить ключ и прочитать настройки игры. */
     static async connect(options) {
@@ -68,7 +78,7 @@ export class TGB {
             body: { name },
         });
         this.me = { ...created.player, token: created.token };
-        writeJson(this.storage, this.storageKey("player"), this.me);
+        writeJson(this.local, this.storageKey("player"), this.me);
         return created.player;
     }
     /** Создать комнату. Я в ней хост. */
@@ -98,11 +108,11 @@ export class TGB {
     }
     /** Код комнаты, в которой игрок был в последний раз (чтобы вернуться после перезагрузки). */
     lastRoomCode() {
-        return this.storage.getItem(this.storageKey("room"));
+        return this.local.getItem(this.storageKey("room"));
     }
     /** Забыть последнюю комнату (например, игрок сам из неё вышел). */
     forgetLastRoom() {
-        this.storage.removeItem(this.storageKey("room"));
+        this.local.removeItem(this.storageKey("room"));
     }
     async enter(snapshot) {
         if (snapshot.mode === "p2p") {
@@ -111,7 +121,7 @@ export class TGB {
         const me = this.requirePlayer();
         const room = new Room(this.http, me.token, me.id, snapshot);
         await room.open();
-        this.storage.setItem(this.storageKey("room"), room.code);
+        this.local.setItem(this.storageKey("room"), room.code);
         room.on("closed", (reason) => {
             if (reason === "left" || reason === "kicked")
                 this.forgetLastRoom();

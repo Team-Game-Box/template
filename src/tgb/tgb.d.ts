@@ -1,7 +1,11 @@
 import { Room } from "./room.ts";
+import { GameStorage } from "./storage.ts";
+import { Leaderboards } from "./leaderboards.ts";
 export { TgbError } from "./http.ts";
 export { Room } from "./room.ts";
 export type { ConnectionStatus, CloseReason, HostChangeReason, Recipient, RoomEvents, RoomPlayer, RoomSettings } from "./room.ts";
+export { GameStorage, Collection, type StoredDocument, type FindQuery, type FieldCondition } from "./storage.ts";
+export { Leaderboards, Leaderboard, type LeaderboardEntry, type SubmitResult, type TopOptions } from "./leaderboards.ts";
 export { applyMergePatch, createMergePatch, type Json } from "./merge-patch.ts";
 export declare const DEFAULT_URL = "https://tgb.kovalev.app";
 export interface ConnectOptions {
@@ -38,8 +42,12 @@ export interface CreateRoomOptions {
 }
 export declare class TGB {
     readonly game: GameInfo;
+    /** Хранилище данных игры (коллекции из `features.storage`). */
+    readonly storage: GameStorage;
+    /** Таблицы рекордов (из `features.leaderboards`). */
+    readonly leaderboards: Leaderboards;
     private readonly http;
-    private readonly storage;
+    private readonly local;
     private me;
     private constructor();
     /** Подключиться к TGB: проверить ключ и прочитать настройки игры. */
