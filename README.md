@@ -9,7 +9,7 @@ A starter for a multiplayer browser game on **[TGB (Team Game Box)](https://tgb.
 | | |
 |---|---|
 | `src/game.ts`, `src/main.ts` | The example game: rules (host side) and UI. Replace with yours |
-| `src/tgb/` | TGB SDK (typed). `pnpm sdk:update` refreshes it |
+| `@team-game-box/sdk` | TGB SDK (typed), an npm dependency. `pnpm update @team-game-box/sdk` refreshes it |
 | `scripts/` | `pnpm register` (get keys), `pnpm origins` (allow your site) |
 | `AGENTS.md`, `CLAUDE.md` | Platform knowledge for AI agents (Codex, Claude Code, Cursor, …) |
 | `.claude/skills/tgb-game/` | Claude Code skill: step-by-step game building workflow |

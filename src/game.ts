@@ -12,7 +12,7 @@
 //      room.state is updated only when the server confirms a change, so two
 //      actions arriving at once would both see the old room.state.
 
-import { applyMergePatch, type Json, type Room } from "./tgb/tgb.js";
+import { applyMergePatch, type Json, type Room } from "@team-game-box/sdk";
 
 export const ROUNDS = 5;
 const MIN_WAIT_MS = 1500;

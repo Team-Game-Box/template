@@ -11,8 +11,10 @@
     "check": "tsc --noEmit",
     "register": "node scripts/register.mjs",
     "origins": "node scripts/origins.mjs",
-    "sdk:update": "node scripts/update-sdk.mjs",
     "mcp": "node tools/tgb-mcp/server.mjs"
+  },
+  "dependencies": {
+    "@team-game-box/sdk": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

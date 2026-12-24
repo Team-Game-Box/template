@@ -11,8 +11,8 @@ Read this file before changing the game. Use the `tgb` MCP server (`tgb_docs`, `
 | `src/game.ts` | Game rules (host side) and the state type. Start here |
 | `src/main.ts` | UI and wiring: connect, lobby, render from state |
 | `src/style.css` | Styles |
-| `src/tgb/` | TGB SDK copy (`pnpm sdk:update` refreshes it). Do not edit |
-| `scripts/` | `register` (get keys), `origins` (allow sites), `update-sdk` |
+| `@team-game-box/sdk` | TGB SDK from npm (`pnpm update @team-game-box/sdk` refreshes it) |
+| `scripts/` | `register` (get keys), `origins` (allow sites) |
 | `tools/tgb-mcp/` | MCP server for agents |
 | `.env.local` | `VITE_TGB_KEY` (public key), `VITE_TGB_URL`. Created by `pnpm register` |
 | `.tgb/secret.json` | Secret key. Never import it in `src/`, never commit it |

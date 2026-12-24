@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `src/game.ts`, `src/main.ts` | Пример игры: правила (у хоста) и интерфейс. Замени на свою |
-| `src/tgb/` | SDK TGB с типами. `pnpm sdk:update` обновляет его |
+| `@team-game-box/sdk` | SDK TGB с типами, зависимость из npm. `pnpm update @team-game-box/sdk` обновляет его |
 | `scripts/` | `pnpm register` (получить ключи), `pnpm origins` (разрешить свой сайт) |
 | `AGENTS.md`, `CLAUDE.md` | Знания о платформе для ИИ-агентов (Codex, Claude Code, Cursor и др.) |
 | `.claude/skills/tgb-game/` | Скилл Claude Code: как шаг за шагом делать игру |

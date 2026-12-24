@@ -3,7 +3,7 @@
 // Flow: connect to TGB → pick a name → create or join a room → play.
 // Everyone renders from room.state. Only the host runs HostGame.
 
-import { TGB, TgbError, type Room } from "./tgb/tgb.js";
+import { TGB, TgbError, type Room } from "@team-game-box/sdk";
 import { HostGame, ROUNDS, readState, type Action, type GameState } from "./game.ts";
 
 const KEY = import.meta.env.VITE_TGB_KEY as string | undefined;
