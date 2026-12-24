@@ -41,8 +41,27 @@ export function createMergePatch(before, after) {
     }
     return Object.keys(patch).length ? patch : undefined;
 }
+/**
+ * Одинаковы ли значения. Порядок полей не важен: сервер возвращает их
+ * отсортированными, и сравнение текстов JSON считало бы изменённым всё, что он
+ * уже сохранил. `undefined` — как в JSON: поля нет, а в массиве это `null`.
+ */
 function sameJson(a, b) {
     if (a === b)
         return true;
+    if (Array.isArray(a) && Array.isArray(b)) {
+        return a.length === b.length && a.every((item, i) => sameJson(item ?? null, b[i] ?? null));
+    }
+    if (isObject(a) && isObject(b)) {
+        for (const key in a)
+            if (!sameJson(a[key], b[key]))
+                return false;
+        for (const key in b)
+            if (b[key] !== undefined && a[key] === undefined)
+                return false;
+        return true;
+    }
+    if (typeof a === "object" || typeof b === "object")
+        return false;
     return JSON.stringify(a) === JSON.stringify(b);
 }
