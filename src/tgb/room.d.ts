@@ -5,34 +5,34 @@ import { type Json } from "./merge-patch.ts";
 export interface RoomPlayer {
     id: string;
     name: string;
-    /** На связи ли игрок сейчас (свернул вкладку — false, но из комнаты не ушёл). */
+    /** Whether the player is connected now (`false` in a background tab, but still in the room). */
     online: boolean;
 }
 export type HostChangeReason = "transferred" | "host_timed_out" | "host_left";
-/** Состояние связи с сервером. */
+/** Connection status. */
 export type ConnectionStatus = "connecting" | "online" | "reconnecting" | "closed";
-/** Почему комната закрылась насовсем. */
+/** Why the room was closed for good. */
 export type CloseReason = "left" | "kicked" | "replaced_by_new_connection" | "closed";
 export interface RoomSettings {
     max_players: number;
     host_timeout_seconds: number;
 }
 export type RoomEvents = {
-    /** Состояние комнаты изменилось. Всегда приходит целиком, патчи SDK применяет сам. */
+    /** The room state changed. Always the whole state: the SDK applies patches itself. */
     state: [state: Json];
-    /** Список игроков изменился: кто-то вошёл, вышел, пропал или вернулся. */
+    /** The player list changed: someone joined, left, went offline or came back. */
     players: [players: RoomPlayer[]];
-    /** Сменился хост. */
+    /** The host changed. */
     host: [hostId: string | null, reason: HostChangeReason];
-    /** Сообщение от игрока (`from` — его id) или от сервера игры (`from` — "server"). */
+    /** A message from a player (`from` is their id) or from the game server (`from` is "server"). */
     message: [data: Json, from: string];
     connection: [status: ConnectionStatus];
-    /** Комната закрылась насовсем: вышли, выгнали или открыли в другой вкладке. */
+    /** The room was closed for good: left, kicked, or opened in another tab. */
     closed: [reason: CloseReason];
-    /** Сервер отклонил действие (например, гость пытался менять состояние). */
+    /** The server rejected an action (for example, a guest tried to change the state). */
     error: [error: TgbError];
 };
-/** Кому отправить: всем, хосту, серверу игры, одному игроку или нескольким. */
+/** Who to send to: everyone, the host, the game server, one player or several. */
 export type Recipient = "all" | "host" | "server" | string | string[];
 interface RoomSnapshot {
     code: string;
@@ -45,7 +45,7 @@ interface RoomSnapshot {
 }
 export declare class Room extends Emitter<RoomEvents> {
     readonly code: string;
-    /** Мой id в комнате. */
+    /** My id in the room. */
     readonly me: string;
     private readonly http;
     private readonly playerToken;
@@ -55,54 +55,54 @@ export declare class Room extends Emitter<RoomEvents> {
     private reconnectDelay;
     private reconnectTimer;
     /**
-     * Что отправить, когда связь вернётся. Только `send` и `leave`: состояние,
-     * смену хоста и выгон без связи не копим — после переподключения хост
-     * видит свежую картину и решает заново.
+     * What to send when the connection is back. Only `send` and `leave`: state
+     * changes, host transfers and kicks are not queued. After a reconnect the host
+     * sees the fresh state and decides again.
      */
     private queue;
     private heartbeat;
     private failedReconnects;
     private onVisibility;
     private firstWelcome;
-    /** @internal Комнату создаёт `TGB.createRoom` или `TGB.joinRoom`. */
+    /** @internal Rooms are created by `TGB.createRoom` and `TGB.joinRoom`. */
     constructor(http: Http, playerToken: string, me: string, snapshot: RoomSnapshot);
     get state(): Json;
     get players(): RoomPlayer[];
-    /** Версия состояния: растёт на 1 с каждым изменением, которое принял сервер. */
+    /** State version: grows by 1 with every change the server accepts. */
     get version(): number;
     get host(): string | null;
     get isHost(): boolean;
     get settings(): RoomSettings;
     get connection(): ConnectionStatus;
-    /** Заменить состояние целиком. Только хост. */
+    /** Replace the whole state. Host only. */
     setState(state: Json): void;
     /**
-     * Изменить часть состояния: `updateState({ round: 2 })`. Вложенные объекты
-     * сливаются, `null` удаляет поле. Только хост.
+     * Change a part of the state: `updateState({ round: 2 })`. Nested objects
+     * are merged, `null` deletes a field. Host only.
      */
     updateState(patch: Json): void;
-    /** Отправить данные. По умолчанию всем, кроме себя. */
+    /** Send data. By default, to everyone except yourself. */
     send(data: Json, to?: Recipient): void;
     sendToHost(data: Json): void;
-    /** Передать роль хоста. Только хост. */
+    /** Hand over the host role. Host only. */
     transferHost(playerId: string): void;
-    /** Выгнать игрока насовсем. Только хост. */
+    /** Remove a player for good. Host only. */
     kick(playerId: string): void;
-    /** Выйти из комнаты насовсем. Работает и без связи: тогда выходим через HTTP. */
+    /** Leave the room for good. Without a connection, leaves over HTTP. */
     leave(): Promise<void>;
-    /** Отключиться, не выходя из комнаты (вернуться можно через `joinRoom`). */
+    /** Disconnect without leaving the room (come back with `joinRoom`). */
     close(): void;
-    /** @internal Подключиться и дождаться первого `welcome`. */
+    /** @internal Connect and wait for the first `welcome`. */
     open(): Promise<void>;
     private connect;
     /**
-     * Переподключиться не выходит несколько раз подряд. Если сервер отвечает,
-     * что комнаты нет или нас выгнали, — больше не пытаемся. Если сети нет,
-     * продолжаем пробовать.
+     * Reconnecting failed several times in a row. If the server says that the
+     * room is gone or we were kicked, stop trying. If there is no network,
+     * keep trying.
      */
     private checkStillAllowed;
     private scheduleReconnect;
-    /** Вернулись на вкладку: не ждём таймера, подключаемся сразу. */
+    /** Back on the tab: connect at once, without waiting for the timer. */
     private watchVisibility;
     private isOnline;
     private push;

@@ -9,14 +9,14 @@ export { Leaderboards, Leaderboard, type LeaderboardEntry, type SubmitResult, ty
 export { applyMergePatch, createMergePatch, type Json } from "./merge-patch.ts";
 export declare const DEFAULT_URL = "https://tgb.kovalev.app";
 export interface ConnectOptions {
-    /** Публичный ключ игры (`tgb_pk_...`). */
+    /** The game's public key (`tgb_pk_...`). */
     key: string;
-    /** Адрес TGB. По умолчанию https://tgb.kovalev.app. */
+    /** TGB address. https://tgb.kovalev.app by default. */
     url?: string;
-    /** Где помнить игрока между запусками. По умолчанию localStorage, в Node — память. */
+    /** Where to remember the player between runs. localStorage by default, memory in Node. */
     storage?: KeyValueStorage;
 }
-/** Хранилище ключ-значение, как localStorage. */
+/** Key-value storage, like localStorage. */
 export interface KeyValueStorage {
     getItem(key: string): string | null;
     setItem(key: string, value: string): void;
@@ -25,7 +25,7 @@ export interface KeyValueStorage {
 export interface GameInfo {
     id: string;
     name: string;
-    /** Есть ли у игры комнаты и в каком режиме. SDK учитывает это сам. */
+    /** Whether the game has rooms, and in which mode. The SDK takes care of it. */
     roomMode: "server" | "p2p" | null;
 }
 export interface PlayerInfo {
@@ -33,46 +33,46 @@ export interface PlayerInfo {
     name: string;
 }
 export interface CreateRoomOptions {
-    /** Сколько игроков пускать. */
+    /** How many players can join. */
     maxPlayers?: number;
-    /** Через сколько секунд хост переходит к другому, если пропал. По умолчанию 60. */
+    /** After how many seconds a missing host is replaced. 60 by default. */
     hostTimeoutSeconds?: number;
-    /** Начальное состояние. */
+    /** Initial state. */
     state?: unknown;
 }
 export declare class TGB {
     readonly game: GameInfo;
-    /** Хранилище данных игры (коллекции из `features.storage`). */
+    /** Game storage (collections from `features.storage`). */
     readonly storage: GameStorage;
-    /** Таблицы рекордов (из `features.leaderboards`). */
+    /** Leaderboards (from `features.leaderboards`). */
     readonly leaderboards: Leaderboards;
     private readonly http;
     private readonly local;
     private me;
     private constructor();
-    /** Подключиться к TGB: проверить ключ и прочитать настройки игры. */
+    /** Connect to TGB: check the key and read the game settings. */
     static connect(options: ConnectOptions): Promise<TGB>;
-    /** Текущий игрок, если он уже есть (например, с прошлого раза). */
+    /** The current player, if there is one (for example, from last time). */
     get currentPlayer(): PlayerInfo | null;
     /**
-     * Анонимный игрок. Если в этом браузере игрок уже есть и сервер его помнит,
-     * возвращается он (с прежним именем), иначе создаётся новый с именем `name`.
+     * An anonymous player. If this browser already has a player with this name and
+     * the server remembers them, returns that player; otherwise creates a new one.
      */
     player(name: string): Promise<PlayerInfo>;
-    /** Создать нового игрока, даже если в браузере уже есть другой. */
+    /** Create a new player, even if this browser already has one. */
     newPlayer(name: string): Promise<PlayerInfo>;
-    /** Создать комнату. Я в ней хост. */
+    /** Create a room. I am its host. */
     createRoom(options?: CreateRoomOptions): Promise<Room>;
-    /** Войти в комнату по коду (или вернуться в неё после перезагрузки страницы). */
+    /** Join a room by its code (or come back to it after a page reload). */
     joinRoom(code: string): Promise<Room>;
-    /** Код комнаты, в которой игрок был в последний раз (чтобы вернуться после перезагрузки). */
+    /** The code of the room the player was in last (to come back after a reload). */
     lastRoomCode(): string | null;
-    /** Забыть последнюю комнату (например, игрок сам из неё вышел). */
+    /** Forget the last room (for example, the player chose to leave it). */
     forgetLastRoom(): void;
     private enter;
-    /** Проверить до запроса, чтобы не занять место в комнате зря. */
+    /** Check before the request, so as not to take a place in the room for nothing. */
     private requireSupportedRooms;
     private requirePlayer;
-    /** Ключ в хранилище: адрес сервера + игра. Игрок одного сервера не уйдёт на другой. */
+    /** Storage key: server address + game. A player of one server is never sent to another. */
     private storageKey;
 }

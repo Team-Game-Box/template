@@ -1,36 +1,36 @@
 import type { Http } from "./http.ts";
 import type { Json } from "./merge-patch.ts";
-/** Документ из хранилища. */
+/** A stored document. */
 export interface StoredDocument<T> {
-    /** Ключ документа в коллекции. */
+    /** The document's key in the collection. */
     id: string;
     data: T;
-    /** Время последней записи, секунды Unix. */
+    /** When it was last written, Unix seconds. */
     updatedAt: number;
 }
-/** Условие на поле: значение (равенство), `{ $gt: x }` — больше, `{ $lt: x }` — меньше. */
+/** A condition on a field: a value (equals), `{ $gt: x }` (greater) or `{ $lt: x }` (less). */
 export type FieldCondition = string | number | boolean | null | {
     $gt: string | number;
 } | {
     $lt: string | number;
 };
 export interface FindQuery {
-    /** Поле (можно через точку: `player.name`) → условие. Все условия сразу (И). */
+    /** Field (dots allowed: `player.name`) → condition. All conditions must match. */
     where?: Record<string, FieldCondition>;
-    /** Сортировка по полям, по умолчанию по возрастанию. */
+    /** Sort by fields, ascending by default. */
     sort?: {
         field: string;
         order?: "asc" | "desc";
     }[];
-    /** Сколько документов вернуть, 1–100. По умолчанию 20. */
+    /** How many documents to return, 1–100. 20 by default. */
     limit?: number;
-    /** Сколько пропустить (для страниц). */
+    /** How many to skip (for paging). */
     skip?: number;
 }
 export declare class GameStorage {
     private readonly http;
     constructor(http: Http);
-    /** Коллекция по имени из `features.storage`. */
+    /** A collection by its name in `features.storage`. */
     collection<T extends {
         [field: string]: Json;
     } = {
@@ -41,13 +41,13 @@ export declare class Collection<T> {
     readonly name: string;
     private readonly http;
     constructor(http: Http, name: string);
-    /** Документ по ключу или `null`, если его нет. */
+    /** The document with this key, or `null` if there is none. */
     get(id: string): Promise<StoredDocument<T> | null>;
-    /** Записать документ целиком: создать или заменить. */
+    /** Write the whole document: create or replace it. */
     put(id: string, data: T): Promise<StoredDocument<T>>;
-    /** Удалить документ. `true`, если он был. */
+    /** Delete the document. `true` if it existed. */
     delete(id: string): Promise<boolean>;
-    /** Найти документы по полям. */
+    /** Find documents by their fields. */
     find(query?: FindQuery): Promise<StoredDocument<T>[]>;
     private documentPath;
 }

@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { tgbUrl } from "./lib.mjs";
 
-const FILES = ["tgb", "room", "http", "events", "merge-patch"];
+const FILES = ["tgb", "room", "http", "events", "merge-patch", "storage", "leaderboards"];
 for (const file of FILES) {
   for (const ext of [".js", ".d.ts"]) {
     const response = await fetch(`${tgbUrl()}/sdk/${file}${ext}`);

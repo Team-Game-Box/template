@@ -1,4 +1,4 @@
-/** Ошибка TGB. `code` стабилен (например, "room_full"), `message` — для людей. */
+/** A TGB error. `code` is stable (for example, "room_full"), `message` is for people. */
 export declare class TgbError extends Error {
     readonly code: string;
     readonly status: number;
@@ -14,6 +14,6 @@ export declare class Http {
     private readonly key;
     constructor(baseUrl: string, key: string);
     request<T>(path: string, options?: RequestOptions): Promise<T>;
-    /** Адрес WebSocket комнаты. Ключ и токен в адресе: браузер не даёт ставить заголовки WebSocket. */
+    /** The room's WebSocket URL. The key and token are in the URL: browsers cannot set WebSocket headers. */
     liveUrl(code: string, playerToken: string): string;
 }

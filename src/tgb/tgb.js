@@ -1,16 +1,16 @@
-// SDK платформы TGB (Team Game Box).
+// SDK for TGB (Team Game Box).
 //
-//   import { TGB } from "https://tgb.kovalev.app/sdk/tgb.js";
+//   import { TGB } from "@team-game-box/sdk";
 //
 //   const tgb = await TGB.connect({ key: "tgb_pk_..." });
-//   await tgb.player("Аня");                 // анонимный игрок, запоминается в браузере
-//   const room = await tgb.createRoom();     // или tgb.joinRoom("KQZT")
+//   await tgb.player("Ann");                 // anonymous player, remembered in this browser
+//   const room = await tgb.createRoom();     // or tgb.joinRoom("KQZT")
 //   room.on("state", (state) => render(state));
 //   room.on("message", (data, from) => ...);
 //   if (room.isHost) room.setState({ round: 1 });
 //
-// SDK скрывает детали: где хранится состояние, как устроена связь,
-// переподключение после сворачивания вкладки и смену хоста.
+// The SDK hides the details: where the state lives, how the connection works,
+// reconnecting after the tab was in the background, and host changes.
 import { Http, TgbError } from "./http.js";
 import { Room } from "./room.js";
 import { GameStorage } from "./storage.js";
@@ -23,9 +23,9 @@ export { applyMergePatch, createMergePatch } from "./merge-patch.js";
 export const DEFAULT_URL = "https://tgb.kovalev.app";
 export class TGB {
     game;
-    /** Хранилище данных игры (коллекции из `features.storage`). */
+    /** Game storage (collections from `features.storage`). */
     storage;
-    /** Таблицы рекордов (из `features.leaderboards`). */
+    /** Leaderboards (from `features.leaderboards`). */
     leaderboards;
     http;
     local;
@@ -38,7 +38,7 @@ export class TGB {
         this.leaderboards = new Leaderboards(http, () => this.requirePlayer().token);
         this.me = readJson(local, this.storageKey("player"));
     }
-    /** Подключиться к TGB: проверить ключ и прочитать настройки игры. */
+    /** Connect to TGB: check the key and read the game settings. */
     static async connect(options) {
         const http = new Http(options.url ?? DEFAULT_URL, options.key);
         const answer = await http.request("/v1/games/me");
@@ -49,13 +49,13 @@ export class TGB {
         };
         return new TGB(http, game, options.storage ?? defaultStorage());
     }
-    /** Текущий игрок, если он уже есть (например, с прошлого раза). */
+    /** The current player, if there is one (for example, from last time). */
     get currentPlayer() {
         return this.me && { id: this.me.id, name: this.me.name };
     }
     /**
-     * Анонимный игрок. Если в этом браузере игрок уже есть и сервер его помнит,
-     * возвращается он (с прежним именем), иначе создаётся новый с именем `name`.
+     * An anonymous player. If this browser already has a player with this name and
+     * the server remembers them, returns that player; otherwise creates a new one.
      */
     async player(name) {
         if (this.me) {
@@ -71,7 +71,7 @@ export class TGB {
         }
         return this.newPlayer(name);
     }
-    /** Создать нового игрока, даже если в браузере уже есть другой. */
+    /** Create a new player, even if this browser already has one. */
     async newPlayer(name) {
         const created = await this.http.request("/v1/players", {
             method: "POST",
@@ -81,7 +81,7 @@ export class TGB {
         writeJson(this.local, this.storageKey("player"), this.me);
         return created.player;
     }
-    /** Создать комнату. Я в ней хост. */
+    /** Create a room. I am its host. */
     async createRoom(options = {}) {
         this.requireSupportedRooms();
         const me = this.requirePlayer();
@@ -96,7 +96,7 @@ export class TGB {
         });
         return this.enter(snapshot);
     }
-    /** Войти в комнату по коду (или вернуться в неё после перезагрузки страницы). */
+    /** Join a room by its code (or come back to it after a page reload). */
     async joinRoom(code) {
         this.requireSupportedRooms();
         const me = this.requirePlayer();
@@ -106,11 +106,11 @@ export class TGB {
         });
         return this.enter(snapshot);
     }
-    /** Код комнаты, в которой игрок был в последний раз (чтобы вернуться после перезагрузки). */
+    /** The code of the room the player was in last (to come back after a reload). */
     lastRoomCode() {
         return this.local.getItem(this.storageKey("room"));
     }
-    /** Забыть последнюю комнату (например, игрок сам из неё вышел). */
+    /** Forget the last room (for example, the player chose to leave it). */
     forgetLastRoom() {
         this.local.removeItem(this.storageKey("room"));
     }
@@ -128,7 +128,7 @@ export class TGB {
         });
         return room;
     }
-    /** Проверить до запроса, чтобы не занять место в комнате зря. */
+    /** Check before the request, so as not to take a place in the room for nothing. */
     requireSupportedRooms() {
         if (this.game.roomMode === null)
             throw new TgbError("no_rooms", "this game has no rooms enabled");
@@ -141,7 +141,7 @@ export class TGB {
             throw new TgbError("no_player", "call tgb.player(name) first");
         return this.me;
     }
-    /** Ключ в хранилище: адрес сервера + игра. Игрок одного сервера не уйдёт на другой. */
+    /** Storage key: server address + game. A player of one server is never sent to another. */
     storageKey(what) {
         return `tgb:${this.http.baseUrl}:${this.game.id}:${what}`;
     }
@@ -152,7 +152,7 @@ function defaultStorage() {
             return localStorage;
     }
     catch {
-        // localStorage бывает запрещён (приватный режим, iframe) — тогда память.
+        // localStorage can be blocked (private mode, iframe): use memory then.
     }
     const memory = new Map();
     return {

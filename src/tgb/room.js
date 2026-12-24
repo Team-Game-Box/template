@@ -1,23 +1,23 @@
-// Комната: связь с сервером, состояние, игроки, хост, сообщения.
+// A room: connection, state, players, host, messages.
 //
-// Игре не нужно думать о WebSocket: SDK сам подключается, переподключается
-// после сворачивания вкладки или потери сети, применяет изменения состояния
-// и сообщает о событиях.
+// The game does not have to think about WebSocket: the SDK connects, reconnects
+// after the tab was in the background or the network was lost, applies state
+// changes and reports events.
 import { Emitter } from "./events.js";
 import { TgbError } from "./http.js";
 import { applyMergePatch } from "./merge-patch.js";
 const RECONNECT_FIRST_MS = 500;
 const RECONNECT_MAX_MS = 10_000;
 const MAX_QUEUED_MESSAGES = 200;
-/** Сообщение, которое ждало связи дольше, уже неактуально: не отправляем. */
+/** A message that waited for the connection longer than this is outdated and is not sent. */
 const QUEUED_MESSAGE_TTL_MS = 10_000;
-/** Пока страница жива, раз в столько шлём ping: сервер так видит, что мы не замёрзли. */
+/** While the page is alive, ping this often: it shows the server that we are not frozen. */
 const HEARTBEAT_MS = 15_000;
-/** После стольких неудачных переподключений подряд спрашиваем сервер, пустят ли нас вообще. */
+/** After this many failed reconnects in a row, ask the server whether we may still join. */
 const FAILED_RECONNECTS_BEFORE_CHECK = 3;
 export class Room extends Emitter {
     code;
-    /** Мой id в комнате. */
+    /** My id in the room. */
     me;
     http;
     playerToken;
@@ -27,16 +27,16 @@ export class Room extends Emitter {
     reconnectDelay = RECONNECT_FIRST_MS;
     reconnectTimer = null;
     /**
-     * Что отправить, когда связь вернётся. Только `send` и `leave`: состояние,
-     * смену хоста и выгон без связи не копим — после переподключения хост
-     * видит свежую картину и решает заново.
+     * What to send when the connection is back. Only `send` and `leave`: state
+     * changes, host transfers and kicks are not queued. After a reconnect the host
+     * sees the fresh state and decides again.
      */
     queue = [];
     heartbeat = null;
     failedReconnects = 0;
     onVisibility = null;
     firstWelcome = null;
-    /** @internal Комнату создаёт `TGB.createRoom` или `TGB.joinRoom`. */
+    /** @internal Rooms are created by `TGB.createRoom` and `TGB.joinRoom`. */
     constructor(http, playerToken, me, snapshot) {
         super();
         this.http = http;
@@ -45,14 +45,14 @@ export class Room extends Emitter {
         this.me = me;
         this.snapshot = snapshot;
     }
-    // ---------- что сейчас в комнате ----------
+    // ---------- what is in the room now ----------
     get state() {
         return this.snapshot.state;
     }
     get players() {
         return this.snapshot.players;
     }
-    /** Версия состояния: растёт на 1 с каждым изменением, которое принял сервер. */
+    /** State version: grows by 1 with every change the server accepts. */
     get version() {
         return this.snapshot.version;
     }
@@ -68,34 +68,34 @@ export class Room extends Emitter {
     get connection() {
         return this.status;
     }
-    // ---------- действия ----------
-    /** Заменить состояние целиком. Только хост. */
+    // ---------- actions ----------
+    /** Replace the whole state. Host only. */
     setState(state) {
         this.push({ type: "set_state", state });
     }
     /**
-     * Изменить часть состояния: `updateState({ round: 2 })`. Вложенные объекты
-     * сливаются, `null` удаляет поле. Только хост.
+     * Change a part of the state: `updateState({ round: 2 })`. Nested objects
+     * are merged, `null` deletes a field. Host only.
      */
     updateState(patch) {
         this.push({ type: "patch_state", patch });
     }
-    /** Отправить данные. По умолчанию всем, кроме себя. */
+    /** Send data. By default, to everyone except yourself. */
     send(data, to = "all") {
         this.push({ type: "send", to, data });
     }
     sendToHost(data) {
         this.send(data, "host");
     }
-    /** Передать роль хоста. Только хост. */
+    /** Hand over the host role. Host only. */
     transferHost(playerId) {
         this.push({ type: "transfer_host", to: playerId });
     }
-    /** Выгнать игрока насовсем. Только хост. */
+    /** Remove a player for good. Host only. */
     kick(playerId) {
         this.push({ type: "kick", player: playerId });
     }
-    /** Выйти из комнаты насовсем. Работает и без связи: тогда выходим через HTTP. */
+    /** Leave the room for good. Without a connection, leaves over HTTP. */
     async leave() {
         if (this.status === "closed")
             return;
@@ -109,12 +109,12 @@ export class Room extends Emitter {
         });
         this.finish("left");
     }
-    /** Отключиться, не выходя из комнаты (вернуться можно через `joinRoom`). */
+    /** Disconnect without leaving the room (come back with `joinRoom`). */
     close() {
         this.finish("closed");
     }
-    // ---------- связь ----------
-    /** @internal Подключиться и дождаться первого `welcome`. */
+    // ---------- connection ----------
+    /** @internal Connect and wait for the first `welcome`. */
     open() {
         const ready = new Promise((resolve, reject) => {
             this.firstWelcome = { resolve, reject };
@@ -139,7 +139,7 @@ export class Room extends Emitter {
             if (this.status === "closed")
                 return;
             if (this.firstWelcome) {
-                // Не удалось подключиться ни разу: сообщаем вызывающему.
+                // Never connected: tell the caller.
                 this.firstWelcome.reject(new TgbError("connection_failed", "could not connect to the room"));
                 this.firstWelcome = null;
                 this.finish("closed");
@@ -153,9 +153,9 @@ export class Room extends Emitter {
         };
     }
     /**
-     * Переподключиться не выходит несколько раз подряд. Если сервер отвечает,
-     * что комнаты нет или нас выгнали, — больше не пытаемся. Если сети нет,
-     * продолжаем пробовать.
+     * Reconnecting failed several times in a row. If the server says that the
+     * room is gone or we were kicked, stop trying. If there is no network,
+     * keep trying.
      */
     async checkStillAllowed() {
         try {
@@ -179,7 +179,7 @@ export class Room extends Emitter {
         this.reconnectTimer = setTimeout(() => this.connect(), this.reconnectDelay);
         this.reconnectDelay = Math.min(this.reconnectDelay * 2, RECONNECT_MAX_MS);
     }
-    /** Вернулись на вкладку: не ждём таймера, подключаемся сразу. */
+    /** Back on the tab: connect at once, without waiting for the timer. */
     watchVisibility() {
         if (typeof document === "undefined")
             return;
@@ -187,7 +187,7 @@ export class Room extends Emitter {
             if (document.visibilityState !== "visible" || this.status === "closed")
                 return;
             if (this.socket) {
-                // Сокет есть, но мог «умереть» во сне: ping проверит, и если связи нет, он закроется.
+                // The socket may have died in the background: a ping checks it, and a dead one closes.
                 if (this.isOnline())
                     this.socket.send(JSON.stringify({ type: "ping" }));
                 return;
@@ -252,7 +252,7 @@ export class Room extends Emitter {
         this.reconnectDelay = RECONNECT_FIRST_MS;
         this.failedReconnects = 0;
         this.setStatus("online");
-        // Полное состояние после (пере)подключения: могли что-то пропустить.
+        // The full state after a (re)connect: we may have missed something.
         this.emit("state", room.state);
         this.emit("players", room.players);
         if (hostChanged)
@@ -273,7 +273,7 @@ export class Room extends Emitter {
     }
     onStatePatch(patch, version) {
         if (version !== this.snapshot.version + 1) {
-            // Пропустили изменение: переподключаемся и получаем состояние целиком.
+            // We missed a change: reconnect and get the whole state.
             this.socket?.close();
             return;
         }
@@ -282,7 +282,7 @@ export class Room extends Emitter {
     }
     onBye(reason) {
         if (reason === "server_stopping")
-            return; // сервер перезапускается, сокет закроется и мы переподключимся
+            return; // the server is restarting: the socket will close and we will reconnect
         this.finish(reason);
     }
     finish(reason) {

@@ -1,21 +1,21 @@
-// Таблицы рекордов (лидерборды).
+// Leaderboards.
 //
 //   const board = tgb.leaderboards.board("main");
-//   const { best, improved } = await board.submit(120);   // хранится лучший результат игрока
+//   const { best, improved } = await board.submit(120);   // the player's best score is kept
 //   const top = await board.top({ limit: 10 });
-//   const mine = await board.me();                         // мой результат и место
+//   const mine = await board.me();                         // my score and rank
 //
-// Таблицы и их порядок (`desc` — больше лучше, `asc` — меньше лучше)
-// объявляются в настройках игры (`features.leaderboards`).
+// Boards and their order (`desc`: higher is better, `asc`: lower is better)
+// are declared in the game settings (`features.leaderboards`).
 export class Leaderboards {
     http;
     playerToken;
-    /** `playerToken` — токен текущего игрока (бросает ошибку, если игрока нет). */
+    /** `playerToken` returns the current player's token (throws if there is no player). */
     constructor(http, playerToken) {
         this.http = http;
         this.playerToken = playerToken;
     }
-    /** Таблица по id из `features.leaderboards`. */
+    /** A board by its id in `features.leaderboards`. */
     board(id) {
         return new Leaderboard(this.http, id, this.playerToken);
     }
@@ -29,7 +29,7 @@ export class Leaderboard {
         this.id = id;
         this.playerToken = playerToken;
     }
-    /** Отправить результат текущего игрока. Сохраняется, только если он лучше прежнего. */
+    /** Submit the current player's score. It is saved only if it beats the previous best. */
     async submit(score) {
         const answer = await this.http.request(`${this.path()}/scores`, {
             method: "POST",
@@ -38,7 +38,7 @@ export class Leaderboard {
         });
         return { best: toEntry(answer.best), improved: answer.improved };
     }
-    /** Лучшие результаты. */
+    /** The best scores. */
     async top(options = {}) {
         const query = new URLSearchParams();
         if (options.limit !== undefined)
@@ -49,14 +49,14 @@ export class Leaderboard {
         const answer = await this.http.request(this.path() + suffix);
         return answer.entries.map(toEntry);
     }
-    /** Результат и место текущего игрока, `null` — результатов ещё нет. */
+    /** The current player's score and rank, or `null` if there is no score yet. */
     async me() {
         const answer = await this.http.request(`${this.path()}/me`, {
             playerToken: this.playerToken(),
         });
         return answer.entry && toEntry(answer.entry);
     }
-    /** Результат и место любого игрока по id. */
+    /** Any player's score and rank, by player id. */
     async player(playerId) {
         const answer = await this.http.request(`${this.path()}/players/${encodeURIComponent(playerId)}`);
         return answer.entry && toEntry(answer.entry);

@@ -1,9 +1,9 @@
-// JSON Merge Patch (RFC 7396): как сервер TGB меняет часть состояния.
-// - поле со значением null удаляет поле;
-// - объекты сливаются рекурсивно;
-// - всё остальное (числа, строки, массивы) заменяется целиком.
+// JSON Merge Patch (RFC 7396): how the TGB server changes a part of the state.
+// - a field set to null deletes the field;
+// - objects are merged recursively;
+// - everything else (numbers, strings, arrays) is replaced as a whole.
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
-/** Применить патч и вернуть новое значение. Исходное не меняется. */
+/** Apply a patch and return the new value. The original is not changed. */
 export function applyMergePatch(target, patch) {
     if (!isObject(patch))
         return patch;
@@ -17,9 +17,9 @@ export function applyMergePatch(target, patch) {
     return result;
 }
 /**
- * Патч, который превращает `before` в `after`. Если ничего не изменилось — `undefined`.
- * Массивы сравниваются целиком: изменился элемент — уходит весь массив.
- * Поэтому то, что растёт, лучше хранить объектом с ключами, а не массивом.
+ * The patch that turns `before` into `after`, or `undefined` if nothing changed.
+ * Arrays are compared as a whole: if one item changed, the whole array is sent.
+ * So keep growing data in an object with keys, not in an array.
  */
 export function createMergePatch(before, after) {
     if (!isObject(before) || !isObject(after)) {
@@ -42,9 +42,9 @@ export function createMergePatch(before, after) {
     return Object.keys(patch).length ? patch : undefined;
 }
 /**
- * Одинаковы ли значения. Порядок полей не важен: сервер возвращает их
- * отсортированными, и сравнение текстов JSON считало бы изменённым всё, что он
- * уже сохранил. `undefined` — как в JSON: поля нет, а в массиве это `null`.
+ * Whether the values are equal. Field order does not matter: the server returns
+ * fields sorted, so comparing JSON texts would treat everything it has already
+ * saved as changed. `undefined` works as in JSON: no field, or `null` in an array.
  */
 function sameJson(a, b) {
     if (a === b)

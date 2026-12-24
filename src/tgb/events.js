@@ -1,7 +1,7 @@
-// Маленький типизированный эмиттер событий: room.on("state", (state) => ...).
+// A small typed event emitter: room.on("state", (state) => ...).
 export class Emitter {
     handlers = {};
-    /** Подписаться. Возвращает функцию, которая отписывает. */
+    /** Subscribe. Returns a function that unsubscribes. */
     on(event, handler) {
         const set = (this.handlers[event] ??= new Set());
         set.add(handler);
@@ -13,8 +13,8 @@ export class Emitter {
                 handler(...args);
             }
             catch (error) {
-                // Ошибка в обработчике игры не должна ломать SDK.
-                console.error(`TGB: ошибка в обработчике события ${String(event)}`, error);
+                // An error in the game's handler must not break the SDK.
+                console.error(`TGB: error in a "${String(event)}" event handler`, error);
             }
         }
     }

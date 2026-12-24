@@ -1,5 +1,5 @@
-// Запросы к HTTP API TGB и ошибки.
-/** Ошибка TGB. `code` стабилен (например, "room_full"), `message` — для людей. */
+// Requests to the TGB HTTP API, and errors.
+/** A TGB error. `code` is stable (for example, "room_full"), `message` is for people. */
 export class TgbError extends Error {
     code;
     status;
@@ -42,7 +42,7 @@ export class Http {
         }
         return body;
     }
-    /** Адрес WebSocket комнаты. Ключ и токен в адресе: браузер не даёт ставить заголовки WebSocket. */
+    /** The room's WebSocket URL. The key and token are in the URL: browsers cannot set WebSocket headers. */
     liveUrl(code, playerToken) {
         const base = this.baseUrl.replace(/^http/, "ws");
         const query = new URLSearchParams({ key: this.key, player: playerToken });

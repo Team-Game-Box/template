@@ -1,18 +1,18 @@
-// Хранилище данных игры: JSON-документы в коллекциях.
+// Game storage: JSON documents in collections.
 //
 //   const words = tgb.storage.collection<{ word: string; level: string }>("words");
-//   await words.put("w1", { word: "кот", level: "easy" });
+//   await words.put("w1", { word: "cat", level: "easy" });
 //   const easy = await words.find({ where: { level: "easy" }, limit: 10 });
 //
-// Коллекции объявляются в настройках игры (`features.storage`). Документы
-// одной игры не видны другим играм.
+// Collections are declared in the game settings (`features.storage`). One game's
+// documents are not visible to other games.
 import { TgbError } from "./http.js";
 export class GameStorage {
     http;
     constructor(http) {
         this.http = http;
     }
-    /** Коллекция по имени из `features.storage`. */
+    /** A collection by its name in `features.storage`. */
     collection(name) {
         return new Collection(this.http, name);
     }
@@ -24,7 +24,7 @@ export class Collection {
         this.http = http;
         this.name = name;
     }
-    /** Документ по ключу или `null`, если его нет. */
+    /** The document with this key, or `null` if there is none. */
     async get(id) {
         try {
             return toDocument(await this.http.request(this.documentPath(id)));
@@ -35,12 +35,12 @@ export class Collection {
             throw error;
         }
     }
-    /** Записать документ целиком: создать или заменить. */
+    /** Write the whole document: create or replace it. */
     async put(id, data) {
         const saved = await this.http.request(this.documentPath(id), { method: "PUT", body: data });
         return toDocument(saved);
     }
-    /** Удалить документ. `true`, если он был. */
+    /** Delete the document. `true` if it existed. */
     async delete(id) {
         try {
             await this.http.request(this.documentPath(id), { method: "DELETE" });
@@ -52,7 +52,7 @@ export class Collection {
             throw error;
         }
     }
-    /** Найти документы по полям. */
+    /** Find documents by their fields. */
     async find(query = {}) {
         const answer = await this.http.request(`/v1/storage/${encodeURIComponent(this.name)}/find`, { method: "POST", body: query });
         return answer.documents.map((document) => toDocument(document));
