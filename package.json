@@ -1,0 +1,21 @@
+{
+  "name": "my-tgb-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A multiplayer browser game on TGB (Team Game Box)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "register": "node scripts/register.mjs",
+    "origins": "node scripts/origins.mjs",
+    "sdk:update": "node scripts/update-sdk.mjs",
+    "mcp": "node tools/tgb-mcp/server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

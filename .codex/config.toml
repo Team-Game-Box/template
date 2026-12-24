@@ -1,0 +1,6 @@
+# Codex project config: the TGB MCP server (tools for building the game).
+# If your Codex version ignores project configs, copy this block to ~/.codex/config.toml
+# and set "cwd" to this project's absolute path.
+[mcp_servers.tgb]
+command = "node"
+args = ["tools/tgb-mcp/server.mjs"]

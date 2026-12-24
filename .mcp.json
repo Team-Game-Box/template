@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tgb": {
+      "command": "node",
+      "args": ["tools/tgb-mcp/server.mjs"]
+    }
+  }
+}
