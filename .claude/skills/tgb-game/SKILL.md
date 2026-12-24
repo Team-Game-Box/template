@@ -31,7 +31,7 @@ In a host-only class like `HostGame`:
 
 ## 4. Write the UI
 
-- Render purely from `room.state`, `room.players`, `room.me`, `room.isHost`.
+- Render purely from `room.state`, `room.players`, `room.me`, `room.isHost`. Render once right after `createRoom` / `joinRoom`: later events only report changes.
 - Players send actions with `room.sendToHost(action)`; the host calls its `HostGame.handle` directly.
 - Show who is the host, who is away (`player.online === false`), the room code and an invite link.
 
