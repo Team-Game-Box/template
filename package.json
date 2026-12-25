@@ -13,7 +13,7 @@
     "origins": "node scripts/origins.mjs"
   },
   "dependencies": {
-    "@team-game-box/sdk": "^0.3.0"
+    "@team-game-box/sdk": "^0.4.0"
   },
   "devDependencies": {
     "typescript": "^7.1.2",
