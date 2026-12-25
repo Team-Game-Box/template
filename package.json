@@ -14,7 +14,7 @@
     "mcp": "node tools/tgb-mcp/server.mjs"
   },
   "dependencies": {
-    "@team-game-box/sdk": "^0.1.0"
+    "@team-game-box/sdk": "^0.2.0"
   },
   "devDependencies": {
     "typescript": "^7.1.2",
