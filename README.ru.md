@@ -13,7 +13,6 @@
 | `scripts/` | `pnpm register` (получить ключи), `pnpm origins` (разрешить свой сайт) |
 | `AGENTS.md`, `CLAUDE.md` | Знания о платформе для ИИ-агентов (Codex, Claude Code, Cursor и др.) |
 | `.claude/skills/tgb-game/` | Скилл Claude Code: как шаг за шагом делать игру |
-| `tools/tgb-mcp/` | MCP-сервер: документация, лимиты твоей игры, проверка размера состояния, просмотр живой комнаты |
 
 ## 1. Настройка
 
@@ -36,7 +35,9 @@ pnpm dev                      # http://localhost:5173
 Файлы для агентов уже на месте:
 - **Claude Code**: открой проект и попроси, например, *«Сделай из этого игру в рисование и угадывание до 8 игроков»*. `CLAUDE.md`, скилл `tgb-game` и MCP-сервер `tgb` (`.mcp.json`) подключатся сами (разреши MCP-сервер, когда спросит).
 - **Codex**: читает `AGENTS.md`, MCP-сервер в `.codex/config.toml`.
-- **Другие агенты**: укажи им на `AGENTS.md`, MCP-сервер запускается командой `pnpm mcp`.
+- **Другие агенты** (Cursor и т. д.): укажи им на `AGENTS.md` и добавь MCP-сервер `https://tgb.kovalev.app/mcp` ([как](https://tgb.kovalev.app/docs/sdk/agents)).
+
+MCP-сервер живёт на TGB, локально ничего не запускается. Документация и проверка состояния работают без ключа. Для `tgb_game_info`, `tgb_inspect_room` и `tgb_set_allowed_origins` задай ключ до запуска агента: `export TGB_GAME_KEY=<VITE_TGB_KEY из .env.local>` (секретный ключ из `.tgb/secret.json` ещё разрешает `tgb_set_allowed_origins`). В Codex ещё раскомментируй строку `bearer_token_env_var` в `.codex/config.toml`.
 
 Инструменты MCP: `tgb_docs` (SDK, API, приёмы), `tgb_game_info` (лимиты), `tgb_check_state` (влезет ли состояние), `tgb_inspect_room` (живая комната по коду), `tgb_set_allowed_origins`.
 

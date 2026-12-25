@@ -1,8 +1,11 @@
 {
   "mcpServers": {
     "tgb": {
-      "command": "node",
-      "args": ["tools/tgb-mcp/server.mjs"]
+      "type": "http",
+      "url": "https://tgb.kovalev.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TGB_GAME_KEY:-}"
+      }
     }
   }
 }

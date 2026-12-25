@@ -2,7 +2,7 @@
 
 This project is a multiplayer browser game on **TGB (Team Game Box)**, a platform for team and party games. TGB gives the game rooms, anonymous players, a shared room state and real-time messages. There is no game server to write: the game's rules run in the browser of the room's **host**.
 
-Read this file before changing the game. Use the `tgb` MCP server (`tgb_docs`, `tgb_game_info`, `tgb_check_state`, `tgb_inspect_room`) when you need details or live data.
+Read this file before changing the game. Use the `tgb` MCP server (`https://tgb.kovalev.app/mcp`: `tgb_docs`, `tgb_check_state`, and with the game key `tgb_game_info`, `tgb_inspect_room`) when you need details or live data.
 
 ## Project layout
 
@@ -13,7 +13,6 @@ Read this file before changing the game. Use the `tgb` MCP server (`tgb_docs`, `
 | `src/style.css` | Styles |
 | `@team-game-box/sdk` | TGB SDK from npm (`pnpm update @team-game-box/sdk` refreshes it) |
 | `scripts/` | `register` (get keys), `origins` (allow sites) |
-| `tools/tgb-mcp/` | MCP server for agents |
 | `.env.local` | `VITE_TGB_KEY` (public key), `VITE_TGB_URL`. Created by `pnpm register` |
 | `.tgb/secret.json` | Secret key. Never import it in `src/`, never commit it |
 

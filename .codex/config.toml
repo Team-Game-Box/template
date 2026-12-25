@@ -1,6 +1,9 @@
 # Codex project config: the TGB MCP server (tools for building the game).
-# If your Codex version ignores project configs, copy this block to ~/.codex/config.toml
-# and set "cwd" to this project's absolute path.
+# Docs and the state checker work as is. To also use your game's tools (limits,
+# live rooms), export your public key before starting Codex
+#   export TGB_GAME_KEY=<VITE_TGB_KEY from .env.local>
+# and uncomment the last line.
+# If your Codex version ignores project configs, copy this block to ~/.codex/config.toml.
 [mcp_servers.tgb]
-command = "node"
-args = ["tools/tgb-mcp/server.mjs"]
+url = "https://tgb.kovalev.app/mcp"
+# bearer_token_env_var = "TGB_GAME_KEY"
