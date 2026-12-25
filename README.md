@@ -61,5 +61,5 @@ Room state up to 2 MB, up to 32 players per room, 50 open rooms per game, 300 We
 
 ## Docs
 
-- SDK: https://tgb.kovalev.app/docs.html?doc=sdk
-- API: https://tgb.kovalev.app/docs.html?doc=api
+- SDK: https://tgb.kovalev.app/docs/sdk/
+- API: https://tgb.kovalev.app/docs/api/

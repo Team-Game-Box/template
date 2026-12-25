@@ -61,5 +61,5 @@ pnpm origins https://<твой-проект>.vercel.app   # разрешить �
 
 ## Документация
 
-- SDK: https://tgb.kovalev.app/docs.html?doc=sdk
-- API: https://tgb.kovalev.app/docs.html?doc=api
+- SDK: https://tgb.kovalev.app/ru/docs/sdk/
+- API: https://tgb.kovalev.app/ru/docs/api/

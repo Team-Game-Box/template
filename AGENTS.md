@@ -66,4 +66,4 @@ Real-time games (10–30 updates per second) are fine: send small patches or mes
 2. In the Vercel project settings add environment variables `VITE_TGB_KEY` (and `VITE_TGB_URL` if not default), then `pnpm dlx vercel --prod`.
 3. Allow the site: `pnpm origins https://<project>.vercel.app` (or the `tgb_set_allowed_origins` MCP tool).
 
-Docs: https://tgb.kovalev.app/docs.html?doc=sdk · API: https://tgb.kovalev.app/docs.html?doc=api
+Docs: https://tgb.kovalev.app/docs/sdk/ · API: https://tgb.kovalev.app/docs/api/
