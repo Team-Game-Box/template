@@ -101,7 +101,7 @@ const TOOLS = [
             ...game.limits,
             websocket_messages_per_second_per_connection: 300,
             host_timeout_seconds_default: 60,
-            empty_room_deleted_after_hours: 2,
+            empty_room_deleted_after_minutes: 30,
           },
         },
         null,

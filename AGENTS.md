@@ -47,7 +47,7 @@ Commands: `pnpm dev` (Vite dev server on http://localhost:5173), `pnpm build`, `
 |---|---|---|
 | Room state | 2 MB | Validate a worst-case state with `tgb_check_state`. Large data (drawings) must be bounded per game |
 | Players per room | 32 | `createRoom({ maxPlayers })` can lower it |
-| Open rooms per game | 50 | Rooms with no connections are deleted after 2 hours |
+| Open rooms per game | See `limits.max_rooms` | Depends on the server. Rooms with no connections are deleted after 30 minutes |
 | WebSocket messages | 300 per second per connection | Batch frequent updates (e.g. send drawing points every 30–50 ms, not per pointer event) |
 | HTTP requests | 3000 per minute per key | The public key is shared by all players of the game |
 | Host timeout | 10–600 s, default 60 | Shorter = faster takeover, but a phone switching apps loses host sooner. 20–30 s works well for party games |
