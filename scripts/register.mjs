@@ -30,4 +30,5 @@ console.log(`Registered "${registered.game.name}" (${registered.game.id}) on ${t
 console.log(`Public key → ${ENV_FILE}`);
 console.log(`Secret key → ${SECRET_FILE} (keep it private, never put it in client code)`);
 console.log(`Limits: ${JSON.stringify(registered.game.limits)}`);
+console.log(`Agent tools (MCP): export TGB_GAME_KEY=${registered.public_key} before starting your agent`);
 console.log(`Next: pnpm dev`);

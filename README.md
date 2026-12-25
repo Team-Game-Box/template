@@ -13,7 +13,6 @@ A starter for a multiplayer browser game on **[TGB (Team Game Box)](https://tgb.
 | `scripts/` | `pnpm register` (get keys), `pnpm origins` (allow your site) |
 | `AGENTS.md`, `CLAUDE.md` | Platform knowledge for AI agents (Codex, Claude Code, Cursor, …) |
 | `.claude/skills/tgb-game/` | Claude Code skill: step-by-step game building workflow |
-| `tools/tgb-mcp/` | MCP server: docs, your game's limits, state size checker, live room inspector |
 
 ## 1. Set up
 
@@ -36,7 +35,9 @@ Open http://localhost:5173 in two or three windows (a private window is another 
 The agent files are already in place:
 - **Claude Code**: open the project and ask, e.g. *"Turn this into a drawing-and-guessing game for up to 8 players"*. `CLAUDE.md`, the `tgb-game` skill and the `tgb` MCP server (`.mcp.json`) load automatically (approve the MCP server when asked).
 - **Codex**: reads `AGENTS.md`; the MCP server is in `.codex/config.toml`.
-- **Other agents**: point them to `AGENTS.md`, run the MCP server with `pnpm mcp`.
+- **Other agents** (Cursor, …): point them to `AGENTS.md` and add the MCP server `https://tgb.kovalev.app/mcp` ([how](https://tgb.kovalev.app/docs/sdk/agents)).
+
+The MCP server is hosted by TGB, nothing runs locally. Docs and the state checker need no key. For `tgb_game_info`, `tgb_inspect_room` and `tgb_set_allowed_origins`, export the key before starting the agent: `export TGB_GAME_KEY=<VITE_TGB_KEY from .env.local>` (the secret key from `.tgb/secret.json` also allows `tgb_set_allowed_origins`). With Codex, also uncomment the `bearer_token_env_var` line in `.codex/config.toml`.
 
 The MCP tools: `tgb_docs` (SDK/API/patterns), `tgb_game_info` (limits), `tgb_check_state` (will this state fit?), `tgb_inspect_room` (live room by code), `tgb_set_allowed_origins`.
 
