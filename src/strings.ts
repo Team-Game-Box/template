@@ -32,8 +32,8 @@ const en = {
   gameOver: "Game over",
   playAgain: "Play again",
   someone: "someone",
-  noKey: "No TGB key yet. Run <code>pnpm register</code>, then restart <code>pnpm dev</code>.",
-  cannotConnect: "Cannot connect to TGB",
+  noKey: "No Team Game Box key yet. Run <code>pnpm register</code>, then restart <code>pnpm dev</code>.",
+  cannotConnect: "Cannot connect to Team Game Box",
   room_not_found: "There is no such room. Check the code.",
   room_full: "The room is full.",
   kicked: "The host removed you from this room.",
@@ -70,8 +70,8 @@ const ru: typeof en = {
   gameOver: "Игра окончена",
   playAgain: "Ещё партию",
   someone: "кто-то",
-  noKey: "Ключа TGB ещё нет. Запустите <code>pnpm register</code> и перезапустите <code>pnpm dev</code>.",
-  cannotConnect: "Не удалось подключиться к TGB",
+  noKey: "Ключа Team Game Box ещё нет. Запустите <code>pnpm register</code> и перезапустите <code>pnpm dev</code>.",
+  cannotConnect: "Не удалось подключиться к Team Game Box",
   room_not_found: "Такой комнаты нет. Проверьте код.",
   room_full: "В комнате нет мест.",
   kicked: "Хозяин убрал вас из комнаты.",
@@ -87,7 +87,7 @@ export const lang: Lang = (() => {
 })();
 
 document.documentElement.lang = lang;
-document.title = `${LANGS[lang].title} — TGB`;
+document.title = `${LANGS[lang].title} — Team Game Box`;
 
 /** A text in the player's language; `{name}` in it is replaced from `values`. */
 export function t(key: StringKey, values: Record<string, string | number> = {}): string {

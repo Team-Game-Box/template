@@ -135,7 +135,7 @@ function enter(joined: Room): void {
     history.replaceState(null, "", location.pathname);
     showLobby(null);
   });
-  room.on("error", (error) => console.warn("TGB:", error.code, error.message));
+  room.on("error", (error) => console.warn("Team Game Box:", error.code, error.message));
 
   followHost();
   render();

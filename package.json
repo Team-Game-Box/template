@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "A multiplayer browser game on TGB (Team Game Box)",
+  "description": "A multiplayer browser game on Team Game Box (TGB)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

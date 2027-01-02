@@ -1,11 +1,11 @@
 // pnpm register "My Game"
-// Registers the game on TGB and saves the keys:
+// Registers the game on Team Game Box and saves the keys:
 //   .env.local          VITE_TGB_KEY = public key (goes to the browser, that's fine)
 //   .tgb/secret.json    secret key (stays on your machine; .tgb/ is in .gitignore)
 import { existsSync, writeFileSync } from "node:fs";
 import { api, readEnv, tgbUrl, writeSecret, SECRET_FILE, ENV_FILE } from "./lib.mjs";
 
-const name = process.argv[2] || "My TGB game";
+const name = process.argv[2] || "My Team Game Box game";
 
 if (existsSync(SECRET_FILE)) {
   console.error(`${SECRET_FILE} already exists: this project is registered. Delete it to register a new game.`);

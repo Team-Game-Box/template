@@ -1,9 +1,9 @@
 ---
 name: tgb-game
-description: Design, build or change a multiplayer game in this TGB (Team Game Box) project — new game idea, new rules, new phase, state changes, host logic, lobby, scoring, timers, real-time features, or debugging sync and host-handover problems. Use before writing game code here.
+description: Design, build or change a multiplayer game in this Team Game Box (TGB) project — new game idea, new rules, new phase, state changes, host logic, lobby, scoring, timers, real-time features, or debugging sync and host-handover problems. Use before writing game code here.
 ---
 
-# Building a TGB game
+# Building a Team Game Box game
 
 Follow these steps in order. Details and rules: `AGENTS.md`.
 
