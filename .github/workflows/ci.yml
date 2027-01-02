@@ -21,5 +21,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - run: pnpm install
+      # Our own SDK is fresh right after a release; the release-age policy is for other packages.
+      - run: pnpm install --config.minimumReleaseAgeExclude[]=@team-game-box/sdk
       - run: pnpm build
