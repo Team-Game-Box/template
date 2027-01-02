@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@team-game-box/sdk':
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.7.1
+        version: 0.7.1
     devDependencies:
       typescript:
         specifier: ^7.1.2
@@ -305,8 +305,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@team-game-box/sdk@0.7.0':
-    resolution: {integrity: sha512-s5IqvmAoGNbAFKsj6t5ATxCToaHz3XJG6fnmQAGmQFLaFr4QU9UfhVimCxSjucOcs1gGduy8uDv0ipwUqFVHiA==}
+  '@team-game-box/sdk@0.7.1':
+    resolution: {integrity: sha512-5FAJbChqTc9qMMhCRTDBZiOVbcB7yB6h0SdrXxAto5ZZSIEtkEHX25UpGvBxZav/YosmuwZGHVe2j1WQxcU1iA==}
     engines: {node: '>=22'}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
@@ -666,7 +666,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@team-game-box/sdk@0.7.0': {}
+  '@team-game-box/sdk@0.7.1': {}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
