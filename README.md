@@ -46,8 +46,6 @@ const ASK_FOR_RATING = true; // false: the game never asks (players can still ra
 
 Texts are in `src/strings.ts` (Russian and English, the browser language, `?lang=ru` or `?lang=en` overrides). The lobby: **Play** when the link has a room code (it is filled in), **Create a room**, the code field behind "I have a code". In the room **Invite** is the main button.
 
-> **Temporary:** until SDK 0.7.0 is on npm, `package.json` takes the SDK from git (a fixed commit) and `pnpm-workspace.yaml` lets pnpm build it. After the release: set `"@team-game-box/sdk": "^0.7.0"` and delete `pnpm-workspace.yaml`.
-
 ## 2. Build your game with an AI agent
 
 The agent files are already in place:
