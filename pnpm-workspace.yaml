@@ -1,4 +1,2 @@
-# TEMPORARY: the SDK comes from git until 0.7.0 is on npm. pnpm builds a git package only when allowed.
-# When package.json says "^0.7.0" again, delete this file.
-allowBuilds:
-  "@team-game-box/sdk@https://codeload.github.com/Team-Game-Box/sdk/tar.gz/2edc4ae9e98d48e9fdbcb79624425a25fa3a264c": true
+minimumReleaseAgeExclude:
+  - '@team-game-box/sdk@0.7.0'
