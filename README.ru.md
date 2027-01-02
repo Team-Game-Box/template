@@ -16,7 +16,7 @@
 
 ## 1. Настройка
 
-Нужен Node.js 20+.
+Нужен Node.js 22+.
 
 ```sh
 pnpm install

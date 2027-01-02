@@ -16,7 +16,7 @@ A starter for a multiplayer browser game on **[Team Game Box (TGB)](https://tgb.
 
 ## 1. Set up
 
-Needs Node.js 20+.
+Needs Node.js 22+.
 
 ```sh
 pnpm install
