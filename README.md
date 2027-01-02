@@ -30,6 +30,24 @@ pnpm dev                     # http://localhost:5173
 
 Open http://localhost:5173 in two or three windows (a private window is another player), create a room in one and join with the code in the others.
 
+### Players, sign-in and ratings
+
+The example game has no name field and no "Sign in" button. Whoever opens the page is an **anonymous player with an issued name** ("Brave Fox 4821") and plays at once; the play time counts from the first second. What the SDK draws for you (a Shadow DOM, your CSS does not touch it):
+
+- **Profile badge** in the top right corner: the name with "Change", "Save name and progress" (signs in with a fingerprint or Face ID), "Sign out". Remove it with `TGB.connect({ ui: { profile: "none" } })` and show `tgb.player.name` yourself.
+- **Sign-in panel**, drawn on the page when the person taps the badge or a rating card. Games on their own domain get the TGB window instead; you change nothing.
+- **Rating card** on the results screen. One line in `src/main.ts` calls `tgb.review.suggest()` when a game ends:
+
+```ts
+const ASK_FOR_RATING = true; // false: the game never asks (players can still rate on the TGB site)
+```
+
+  `suggest()` shows nothing unless it makes sense (played long enough, not rated yet, not declined in this session); there are no timers and no automatic requests. To ask somewhere else, call `tgb.review.suggest()` from that place; for your own button use `tgb.review.open()`. To draw the card yourself, pass `ui: { review: "none" }` to `connect` and build it from `tgb.review.status()`. The rating itself is always written by the TGB widget, never by your code.
+
+Texts are in `src/strings.ts` (Russian and English, the browser language, `?lang=ru` or `?lang=en` overrides). The lobby: **Play** when the link has a room code (it is filled in), **Create a room**, the code field behind "I have a code". In the room **Invite** is the main button.
+
+> **Temporary:** until SDK 0.7.0 is on npm, `package.json` takes the SDK from git (a fixed commit) and `pnpm-workspace.yaml` lets pnpm build it. After the release: set `"@team-game-box/sdk": "^0.7.0"` and delete `pnpm-workspace.yaml`.
+
 ## 2. Build your game with an AI agent
 
 The agent files are already in place:

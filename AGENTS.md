@@ -10,6 +10,7 @@ Read this file before changing the game. Use the `tgb` MCP server (`https://tgb.
 |---|---|
 | `src/game.ts` | Game rules (host side) and the state type. Start here |
 | `src/main.ts` | UI and wiring: connect, lobby, render from state |
+| `src/strings.ts` | Interface texts, Russian and English (`t("key")`) |
 | `src/style.css` | Styles |
 | `@team-game-box/sdk` | TGB SDK from npm (`pnpm update @team-game-box/sdk` refreshes it) |
 | `scripts/` | `register` (get keys), `origins` (allow sites) |
@@ -22,7 +23,7 @@ Commands: `pnpm dev` (Vite dev server on http://localhost:5173), `pnpm build`, `
 
 ## The model: how a TGB game works
 
-1. **Players and rooms.** `tgb.player(name)` creates an anonymous player (remembered in the browser). `tgb.createRoom()` / `tgb.joinRoom(code)` returns a `Room` with a 4-letter code. The first player becomes the host.
+1. **Players and rooms.** `TGB.connect` already makes an anonymous player with an issued name ("Brave Fox 4821", remembered in the browser), so the game needs no name field and plays at once. `tgb.player(name)` replaces the name if your game asks for one; `tgb.player.name`, `tgb.on("player:change")` tell who plays. The SDK draws the profile badge, the sign-in panel and the rating card itself (see README "Players, sign-in and ratings"): do not add a sign-in button. The game asks for a rating with `tgb.review.suggest()` where it fits (the results screen; the `ASK_FOR_RATING` constant in `src/main.ts` turns it off), never on a timer. `tgb.createRoom()` / `tgb.joinRoom(code)` returns a `Room` with a 4-letter code. The first player becomes the host.
 2. **State.** `room.state` is one JSON value shared by the room. Only the host changes it: `room.setState(state)` or `room.updateState(patch)` (JSON Merge Patch: objects merge, `null` deletes a field, arrays are replaced whole). Everyone gets `room.on("state", state => ...)` when it changes. The first `state` and `players` events fire inside `createRoom` / `joinRoom`, before you can subscribe, so render once from `room.state` and `room.players` yourself (see `enter()` in `src/main.ts`).
 3. **Actions.** Players never change the state. They send actions to the host: `room.sendToHost({ type: "move", ... })`. The host gets `room.on("message", (data, from) => ...)`, applies the rules and updates the state. `room.send(data, to)` sends to `"all"`, a player id or a list of ids.
 4. **Host changes.** If the host closes the tab, after `hostTimeoutSeconds` (default 60) TGB makes another player the host (`room.on("host", ...)`, `room.isHost`). The new host must continue from `room.state`.
