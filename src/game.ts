@@ -1,11 +1,11 @@
 // Game rules for "Fastest Finger". Runs only in the HOST's browser.
 //
-// The pattern every TGB game follows:
+// The pattern every Team Game Box game follows:
 //   1. Everything the game needs lives in the room STATE (see GameState).
-//      The host writes it, TGB stores it and sends it to everyone.
+//      The host writes it, Team Game Box stores it and sends it to everyone.
 //   2. Players never change the state. They send ACTIONS to the host
 //      (room.sendToHost), the host applies the rules and updates the state.
-//   3. If the host disappears, TGB makes someone else the host. The new host
+//   3. If the host disappears, Team Game Box makes someone else the host. The new host
 //      reads the state and continues — so never keep important data only in
 //      local variables. Timers are re-created from the state (resume()).
 //   4. The host keeps its own copy of the state and changes it immediately.

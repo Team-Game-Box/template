@@ -1,4 +1,4 @@
-# Codex project config: the TGB MCP server (tools for building the game).
+# Codex project config: the Team Game Box MCP server (tools for building the game).
 # Docs and the state checker work as is. To also use your game's tools (limits,
 # live rooms), export your public key before starting Codex
 #   export TGB_GAME_KEY=<VITE_TGB_KEY from .env.local>

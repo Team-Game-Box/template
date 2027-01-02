@@ -1,4 +1,4 @@
-// Shared helpers for the scripts: where TGB is, where keys are stored.
+// Shared helpers for the scripts: where Team Game Box is, where keys are stored.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 export const SECRET_FILE = ".tgb/secret.json";
@@ -32,7 +32,7 @@ export function writeSecret(data) {
   writeFileSync(SECRET_FILE, JSON.stringify(data, null, 2) + "\n", { mode: 0o600 });
 }
 
-/** Call the TGB API. Throws with the server's message on errors. */
+/** Call the Team Game Box API. Throws with the server's message on errors. */
 export async function api(path, { method = "GET", key, body } = {}) {
   const headers = {};
   if (key) headers.authorization = `Bearer ${key}`;

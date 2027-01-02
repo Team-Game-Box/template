@@ -1,22 +1,22 @@
-# TGB game template
+# Team Game Box game template
 
 English · [Русский](README.ru.md)
 
-A starter for a multiplayer browser game on **[TGB (Team Game Box)](https://tgb.kovalev.app)**: rooms by code, anonymous players, shared state, real-time messages and host handover — no game server to write. Comes with a working example game (**Fastest Finger**), Vite + TypeScript, and everything an AI coding agent needs to help you build your own game within the platform limits.
+A starter for a multiplayer browser game on **[Team Game Box (TGB)](https://tgb.kovalev.app)**: rooms by code, anonymous players, shared state, real-time messages and host handover — no game server to write. Comes with a working example game (**Fastest Finger**), Vite + TypeScript, and everything an AI coding agent needs to help you build your own game within the platform limits.
 
 ## What's inside
 
 | | |
 |---|---|
 | `src/game.ts`, `src/main.ts` | The example game: rules (host side) and UI. Replace with yours |
-| `@team-game-box/sdk` | TGB SDK (typed), an npm dependency. `pnpm update @team-game-box/sdk` refreshes it |
+| `@team-game-box/sdk` | Team Game Box SDK (typed), an npm dependency. `pnpm update @team-game-box/sdk` refreshes it |
 | `scripts/` | `pnpm register` (get keys), `pnpm origins` (allow your site) |
 | `AGENTS.md`, `CLAUDE.md` | Platform knowledge for AI agents (Codex, Claude Code, Cursor, …) |
 | `.claude/skills/tgb-game/` | Claude Code skill: step-by-step game building workflow |
 
 ## 1. Set up
 
-Needs Node.js 20+.
+Needs Node.js 22+.
 
 ```sh
 pnpm install
@@ -35,14 +35,14 @@ Open http://localhost:5173 in two or three windows (a private window is another 
 The example game has no name field and no "Sign in" button. Whoever opens the page is an **anonymous player with an issued name** ("Brave Fox 4821") and plays at once; the play time counts from the first second. What the SDK draws for you (a Shadow DOM, your CSS does not touch it):
 
 - **Profile badge** in the top right corner: the name with "Change", "Save name and progress" (signs in with a fingerprint or Face ID), "Sign out". Remove it with `TGB.connect({ ui: { profile: "none" } })` and show `tgb.player.name` yourself.
-- **Sign-in panel**, drawn on the page when the person taps the badge or a rating card. Games on their own domain get the TGB window instead; you change nothing.
+- **Sign-in panel**, drawn on the page when the person taps the badge or a rating card. Games on their own domain get the Team Game Box window instead; you change nothing.
 - **Rating card** on the results screen. One line in `src/main.ts` calls `tgb.review.suggest()` when a game ends:
 
 ```ts
-const ASK_FOR_RATING = true; // false: the game never asks (players can still rate on the TGB site)
+const ASK_FOR_RATING = true; // false: the game never asks (players can still rate on the Team Game Box site)
 ```
 
-  `suggest()` shows nothing unless it makes sense (played long enough, not rated yet, not declined in this session); there are no timers and no automatic requests. To ask somewhere else, call `tgb.review.suggest()` from that place; for your own button use `tgb.review.open()`. To draw the card yourself, pass `ui: { review: "none" }` to `connect` and build it from `tgb.review.status()`. The rating itself is always written by the TGB widget, never by your code.
+  `suggest()` shows nothing unless it makes sense (played long enough, not rated yet, not declined in this session); there are no timers and no automatic requests. To ask somewhere else, call `tgb.review.suggest()` from that place; for your own button use `tgb.review.open()`. To draw the card yourself, pass `ui: { review: "none" }` to `connect` and build it from `tgb.review.status()`. The rating itself is always written by the Team Game Box widget, never by your code.
 
 Texts are in `src/strings.ts` (Russian and English, the browser language, `?lang=ru` or `?lang=en` overrides). The lobby: **Play** when the link has a room code (it is filled in), **Create a room**, the code field behind "I have a code". In the room **Invite** is the main button.
 

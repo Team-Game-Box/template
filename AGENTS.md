@@ -1,6 +1,6 @@
-# Building a game on TGB — guide for AI agents
+# Building a game on Team Game Box — guide for AI agents
 
-This project is a multiplayer browser game on **TGB (Team Game Box)**, a platform for team and party games. TGB gives the game rooms, anonymous players, a shared room state and real-time messages. There is no game server to write: the game's rules run in the browser of the room's **host**.
+This project is a multiplayer browser game on **Team Game Box (TGB)**, a platform for team and party games. Team Game Box gives the game rooms, anonymous players, a shared room state and real-time messages. There is no game server to write: the game's rules run in the browser of the room's **host**.
 
 Read this file before changing the game. Use the `tgb` MCP server (`https://tgb.kovalev.app/mcp`: `tgb_docs`, `tgb_check_state`, and with the game key `tgb_game_info`, `tgb_inspect_room`) when you need details or live data.
 
@@ -12,7 +12,7 @@ Read this file before changing the game. Use the `tgb` MCP server (`https://tgb.
 | `src/main.ts` | UI and wiring: connect, lobby, render from state |
 | `src/strings.ts` | Interface texts, Russian and English (`t("key")`) |
 | `src/style.css` | Styles |
-| `@team-game-box/sdk` | TGB SDK from npm (`pnpm update @team-game-box/sdk` refreshes it) |
+| `@team-game-box/sdk` | Team Game Box SDK from npm (`pnpm update @team-game-box/sdk` refreshes it) |
 | `scripts/` | `register` (get keys), `origins` (allow sites) |
 | `.env.local` | `VITE_TGB_KEY` (public key), `VITE_TGB_URL`. Created by `pnpm register` |
 | `.tgb/secret.json` | Secret key. Never import it in `src/`, never commit it |
@@ -21,12 +21,12 @@ Package manager: **pnpm** (`pnpm install`, `pnpm <script>`, `pnpm dlx` instead o
 
 Commands: `pnpm dev` (Vite dev server on http://localhost:5173), `pnpm build`, `pnpm check` (types).
 
-## The model: how a TGB game works
+## The model: how a Team Game Box game works
 
 1. **Players and rooms.** `TGB.connect` already makes an anonymous player with an issued name ("Brave Fox 4821", remembered in the browser), so the game needs no name field and plays at once. `tgb.player(name)` replaces the name if your game asks for one; `tgb.player.name`, `tgb.on("player:change")` tell who plays. The SDK draws the profile badge, the sign-in panel and the rating card itself (see README "Players, sign-in and ratings"): do not add a sign-in button. The game asks for a rating with `tgb.review.suggest()` where it fits (the results screen; the `ASK_FOR_RATING` constant in `src/main.ts` turns it off), never on a timer. `tgb.createRoom()` / `tgb.joinRoom(code)` returns a `Room` with a 4-letter code. The first player becomes the host.
 2. **State.** `room.state` is one JSON value shared by the room. Only the host changes it: `room.setState(state)` or `room.updateState(patch)` (JSON Merge Patch: objects merge, `null` deletes a field, arrays are replaced whole). Everyone gets `room.on("state", state => ...)` when it changes. The first `state` and `players` events fire inside `createRoom` / `joinRoom`, before you can subscribe, so render once from `room.state` and `room.players` yourself (see `enter()` in `src/main.ts`).
 3. **Actions.** Players never change the state. They send actions to the host: `room.sendToHost({ type: "move", ... })`. The host gets `room.on("message", (data, from) => ...)`, applies the rules and updates the state. `room.send(data, to)` sends to `"all"`, a player id or a list of ids.
-4. **Host changes.** If the host closes the tab, after `hostTimeoutSeconds` (default 60) TGB makes another player the host (`room.on("host", ...)`, `room.isHost`). The new host must continue from `room.state`.
+4. **Host changes.** If the host closes the tab, after `hostTimeoutSeconds` (default 60) Team Game Box makes another player the host (`room.on("host", ...)`, `room.isHost`). The new host must continue from `room.state`.
 
 ## Rules to follow
 
@@ -37,7 +37,7 @@ Commands: `pnpm dev` (Vite dev server on http://localhost:5173), `pnpm build`, `
 - **Render from state only.** UI = function of `room.state`, `room.players`, `room.me`, `room.isHost`. Re-render on `state`, `players`, `host`, `connection` events.
 - **`null` deletes a field.** In a patch `{ deadline: null }` removes `deadline` on every other player. Always read the state merged with defaults (see `readState()` in `game.ts`), never assume a null field exists.
 - **Growing lists are objects with keys**, not arrays: `{ moves: { "12": move } }`. A patch to an object sends one entry; a changed array is sent whole.
-- **No secrets from players.** TGB is for friends and teams, there is no anti-cheat. Players' browsers can read the state; hide things in the UI, not from the network.
+- **No secrets from players.** Team Game Box is for friends and teams, there is no anti-cheat. Players' browsers can read the state; hide things in the UI, not from the network.
 - **Never use the secret key in `src/`.** Only `VITE_TGB_KEY` (public) goes to the browser.
 - **Handle errors by `error.code`** (`TgbError`): `room_not_found`, `room_full`, `kicked`, `not_host`, `state_too_large`, `too_many_messages`, `network`. Messages are English and human-readable.
 
